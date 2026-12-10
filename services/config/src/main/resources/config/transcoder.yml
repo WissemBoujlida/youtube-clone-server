@@ -1,0 +1,26 @@
+spring:
+  kafka:
+    consumer:
+      bootstrap-servers: localhost:9092
+      group-id: transcoder
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JacksonJsonDeserializer
+      properties:
+        spring.json.type.mapping: videoUploadedEventPayload:com.clone.youtube.transcoder.dto.event.VideoUploadedEventPayload
+        spring.json.trusted.packages: '*'
+
+awss3:
+  host: http://localhost:9000
+  region: us-east-1
+  access-key: ${RUSTFS_ACCESS_KEY}
+  secret-key: ${RUSTFS_SECRET_KEY}
+  public-bucket: "public-test"
+  private-bucket: "private-test"
+  webhook-auth-token: ${RUSTFS_WEBHOOK_AUTH_TOKEN}
+  presign-signature-duration: 10 # minutes
+  max-file-size: 104857600 # 100MB
+  max-part-size: 10485760 # 10MB
+
+server:
+  port: 8091

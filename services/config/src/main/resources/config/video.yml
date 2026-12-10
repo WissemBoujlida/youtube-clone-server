@@ -1,0 +1,51 @@
+spring:
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: ${POSTGRES_URL}
+    username: ${POSTGRES_USER}
+    password: ${POSTGRES_PASSWORD}
+
+  jpa:
+    show-sql: true
+    database: postgresql
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: validate
+
+  flyway:
+    enabled: true
+    user: ${spring.datasource.username}
+    password: ${spring.datasource.password}
+    baseline-on-migrate: true
+    baseline-description: "init"
+    baseline-version: 0
+
+  kafka:
+    producer:
+      bootstrap-servers: localhost:9092
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
+      properties:
+        spring.json.type.mapping: videoUploadedEventPayload:com.clone.youtube.video.dto.event.VideoUploadedEventPayload
+
+eureka:
+  instance:
+    hostname: localhost
+  client:
+    service-url:
+      default-zone: http://localhost:8761/eureka/
+
+awss3:
+  host: http://localhost:9000
+  region: us-east-1
+  access-key: ${RUSTFS_ACCESS_KEY}
+  secret-key: ${RUSTFS_SECRET_KEY}
+  public-bucket: "public-test"
+  private-bucket: "private-test"
+  webhook-auth-token: ${RUSTFS_WEBHOOK_AUTH_TOKEN}
+  presign-signature-duration: 10 # minutes
+  max-file-size: 104857600 # 100MB
+  max-part-size: 10485760 # 10MB
+
+server:
+  port: 8090

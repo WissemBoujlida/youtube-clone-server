@@ -17,12 +17,12 @@ services:
       - RUSTFS_SECRET_KEY=${RUSTFS_SECRET_KEY}
       # EVENT NOTIFICATION
       - RUSTFS_NOTIFY_ENABLE=true
-      - RUSTFS_OUTBOUND_ALLOW_ORIGINS=http://host.docker.internal:8080
-      # TEST WEBHOOK TARGET
-      - RUSTFS_NOTIFY_WEBHOOK_ENABLE_TEST=on
-      - RUSTFS_NOTIFY_WEBHOOK_ENDPOINT_TEST=http://host.docker.internal:8080/webhooks/s3
-      - RUSTFS_NOTIFY_WEBHOOK_QUEUE_DIR_TEST=/tmp/rustfs-events
-      - RUSTFS_NOTIFY_WEBHOOK_AUTH_TOKEN_TEST=${RUSTFS_WEBHOOK_AUTH_TOKEN}
+      - RUSTFS_OUTBOUND_ALLOW_ORIGINS=http://host.docker.internal:8090
+      # VIDEO SERVICE WEBHOOK TARGET
+      - RUSTFS_NOTIFY_WEBHOOK_ENABLE_VIDEO=on
+      - RUSTFS_NOTIFY_WEBHOOK_ENDPOINT_VIDEO=http://host.docker.internal:8090/webhooks/s3
+      - RUSTFS_NOTIFY_WEBHOOK_QUEUE_DIR_VIDEO=/tmp/rustfs-events
+      - RUSTFS_NOTIFY_WEBHOOK_AUTH_TOKEN_VIDEO=${RUSTFS_WEBHOOK_AUTH_TOKEN}
     volumes:
       - rustfs_data:/data
     restart: unless-stopped

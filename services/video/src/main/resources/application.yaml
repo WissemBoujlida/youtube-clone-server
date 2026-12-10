@@ -1,0 +1,9 @@
+spring:
+  application:
+    name: video
+
+  config:
+    import:
+      - optional:file:.env[.properties] # CWD = monorepo root
+      - optional:file:../../.env[.properties] # CWD = /services/video/
+      - configserver:http://localhost:8888
