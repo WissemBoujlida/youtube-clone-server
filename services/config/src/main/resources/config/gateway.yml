@@ -1,8 +1,35 @@
 spring:
+  security:
+    oauth2:
+      client:
+        registration:
+          keycloak:
+            provider: keycloak
+            client-id: ${KEYCLOAK_CLIENT_ID}
+            client-secret: ${KEYCLOAK_CLIENT_SECRET}
+            authorization-grant-type: authorization_code
+            scope:
+              - openid
+              - profile
+              - email
+        provider:
+          keycloak:
+            issuer-uri: ${KEYCLOAK_ISSUER_URI}
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+  session:
+    data:
+      redis:
+        namespace: yt-clone:sessions
+        flush-mode: on_save
+
   cloud:
     discovery:
       enabled: true
-
     gateway:
       server:
         webmvc:
@@ -11,6 +38,8 @@ spring:
               uri: lb://VIDEO
               predicates:
                 - Path=/api/v1/videos/**
+              filters:
+                - TokenRelay=
 
 eureka:
   instance:
@@ -21,6 +50,17 @@ eureka:
 
 server:
   port: 8222
-  
+  servlet:
+    session:
+      timeout: 30m
+      cookie:
+        name: SESSION
+        http-only: true
+        same-site: lax
+        secure: false           # set to true in prod (HTTPS)
+        # domain: example.com   # set to prod domain name (do no use localhost in dev env)
+
 application:
   allowed-origins: "http://localhost:3000"
+  keycloak_login_redirect_url: "http://localhost:3000"
+  keycloak_logout_redirect_url: "http://localhost:3000"

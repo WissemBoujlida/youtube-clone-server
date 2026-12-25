@@ -21,6 +21,7 @@ import software.amazon.awssdk.services.s3.presigner.model.UploadPartPresignReque
 import software.amazon.awssdk.transfer.s3.S3TransferManager;
 import software.amazon.awssdk.transfer.s3.model.DownloadFileRequest;
 import software.amazon.awssdk.transfer.s3.model.UploadDirectoryRequest;
+import software.amazon.awssdk.transfer.s3.model.UploadFileRequest;
 
 import java.net.URI;
 import java.nio.file.Path;
@@ -123,6 +124,28 @@ public class S3 {
 
         } catch (Exception e) {
             throw new S3FileUploadException("directory upload failed: S3 bucket: " + publicBucket + " :: source: dir", e);
+        }
+    }
+
+    public void uploadFile(FileUploadRequest request) {
+        try {
+            transferManager.uploadFile(UploadFileRequest.builder()
+                            .source(request.source())
+                            .putObjectRequest(
+                                    PutObjectRequest.builder()
+                                            .bucket(request.bucket())
+                                            .key(request.key())
+                                            .contentType(request.contentType())
+                                            .contentLength(request.contentLength())
+                                            .build())
+                            .build())
+                    .completionFuture()
+                    .join();
+        } catch (Exception e) {
+            throw new S3FileUploadException(
+                    "file upload failed: source: " + request.source()
+                            + " :: destination: " + request.bucket() + request.key(), e
+            );
         }
     }
 

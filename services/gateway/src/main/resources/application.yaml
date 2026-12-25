@@ -3,4 +3,6 @@ spring:
     name: gateway
 
   config:
-    import: configserver:http://localhost:8888
+    import:
+      - optional:file:.env[.properties]
+      - configserver:http://localhost:8888

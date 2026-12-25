@@ -63,4 +63,12 @@ public class VideoController {
 
         return ResponseEntity.ok().build();
     }
+
+    @PostMapping("/{videoId}/thumbnail/generations")
+    public ResponseEntity<Video> generateVideoThumbnail(
+            @PathVariable String videoId,
+            @RequestBody GenerateVideoThumbnailRequest request
+    ) {
+        return ResponseEntity.ok(videoService.generateVideoThumbnail(videoId, request));
+    }
 }

@@ -2,6 +2,13 @@ spring:
   application:
     name: video
 
+  ai:
+    openai:
+      base-url: ${OPENAI_BASE_URL}
+      api-key: ${OPENAI_API_KEY}
+      image:
+        model: ${OPENAI_IMAGE_MODEL}
+
   config:
     import:
       - optional:file:.env[.properties] # CWD = monorepo root

@@ -1,4 +1,10 @@
 spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${KEYCLOAK_ISSUER_URI}
+
   datasource:
     driver-class-name: org.postgresql.Driver
     url: ${POSTGRES_URL}

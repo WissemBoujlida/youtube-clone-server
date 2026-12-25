@@ -36,7 +36,7 @@ services:
       - POSTGRES_USER=${POSTGRES_USER}
       - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
     volumes:
-      - postgres:/var/lib/postgresql
+      - postgres_data:/var/lib/postgresql
     restart: unless-stopped
 
   kafka:
@@ -63,6 +63,33 @@ services:
       - "9092:9092"
     restart: unless-stopped
 
+  keycloak:
+    image: quay.io/keycloak/keycloak
+    container_name: yt-clone-keycloak
+    environment:
+      KEYCLOAK_ADMIN: ${KEYCLOAK_ADMIN}
+      KEYCLOAK_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD}
+    volumes:
+      - keycloak_data:/opt/keycloak/data
+    ports:
+      - "8000:8080"
+    restart: unless-stopped
+    command:
+      - "start-dev"
+
+  redis:
+    image: redis
+    container_name: yt-clone-redis
+    volumes:
+      - redis_data:/data
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+    command:
+      - "redis-server"
+
 volumes:
   rustfs_data:
-  postgres:
+  postgres_data:
+  keycloak_data:
+  redis_data:
