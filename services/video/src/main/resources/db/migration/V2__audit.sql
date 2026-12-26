@@ -1,0 +1,17 @@
+ALTER TABLE video
+    ADD created_at TIMESTAMP WITHOUT TIME ZONE;
+
+ALTER TABLE video
+    ADD created_by VARCHAR(255);
+
+ALTER TABLE video
+    ADD updated_at TIMESTAMP WITHOUT TIME ZONE;
+
+ALTER TABLE video
+    ADD updated_by VARCHAR(255);
+
+ALTER TABLE video
+    ALTER COLUMN created_at SET NOT NULL;
+
+ALTER TABLE video
+    ALTER COLUMN created_by SET NOT NULL;
